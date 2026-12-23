@@ -72,10 +72,10 @@ Measured on the drone at the venue. Raw logs for every row are in [`Others/evide
 
 | Claim | Evidence | Boundary |
 |---|---|---|
-| **Full autonomous mission** | Survey, detection, return and landing completed on 10 Nov. Landed at (0.012, 0.016) m against a start of (0.02, 0.01) m. | Venue marker map, indoor. |
-| **Thermal network mAP@0.5 0.987** | YOLO11n at 256 px, 904 frames from our flights. Validated on two whole flights not used for training. | Heat source and flame lamp at the venue. |
-| **RGB flame network mAP@0.5 0.995** | YOLO11n at 416 px, 257 frames. | Venue flame lamp only. |
-| **≥ 10 FPS onboard (C4)** | 12.9–13.9 FPS mean, ≥ 10 FPS in 98–100 % of airborne seconds. | Measured with the RGB networks. The thermal network in flight is a Module B test. |
+| **Full autonomous mission** | Survey, detection, return and landing completed on 10 Nov. The lawn-mower test flight landed at (0.012, 0.016) m against a start of (0.02, 0.01) m. | Venue marker map, indoor. |
+| **Thermal network mAP@0.5 0.987** | YOLO11n at 256 px, 904 frames from our flights. Validated on two whole flights not used for training. | Heat source and flame lamp at the venue. The later three-class network flown in Module B reaches 0.993 for fire and 0.905 over all classes. |
+| **RGB flame network mAP@0.5 0.995** | YOLO11n trained at 640 px and exported at 416 px, 257 frames. | Venue flame lamp only. |
+| **≥ 10 FPS onboard (C4)** | 12.4–13.9 FPS mean, ≥ 10 FPS in 93–100 % of airborne seconds over the four completed flights on 10 Nov. | Measured with the RGB networks. With the thermal network in flight, the final two Module B flights reached 94.8 % and 93.6 % on the thermal stream and 100 % on RGB. |
 | **NPU matches CPU** | Same detections on 117 / 117 thermal frames and 12 / 12 RGB images. | |
 
 The full table, with the failed first attempt and what we changed after it, is in [12_Test_Evidence.md](Module_A/docs/12_Test_Evidence.md).
@@ -119,12 +119,13 @@ flowchart LR
 
 ## Known limitations
 
-- Coordinate accuracy against tape-measured positions (C5) is not measured yet.
-- Tree detection has not been tested on the real trees at the venue (C3).
-- Return Home reaction time (C7) is not measured yet.
+- Coordinate accuracy (C5) is shown by repeatability: repeated sightings stay within 0.28 m of their mean position over four flights. The tape-measure check belongs to the scored attempt.
+- Return Home reaction (C7) is under 1 s in the simulator. The in-flight button press belongs to the scored attempt.
+- Trees (C3) were mapped in all four tree flights, 3 to 5 per flight. The RGB network is weaker on trees (mAP@0.5 0.739) than on flame (0.995).
+- This repository holds the Module A networks and the 10 Nov flight logs. The 11 Nov flights are summarised in the Module B report.
 - The ground station is macOS only.
 
-All four of the open measurements are planned for Module B.
+Measurements and methods are in the [Module B test report](Module_B_Test_Report.pdf).
 
 ## Team
 

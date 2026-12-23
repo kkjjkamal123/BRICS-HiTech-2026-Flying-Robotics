@@ -11,8 +11,8 @@ An autonomous quadcopter (SKYRIS TECHNIC 6S) that flies a survey route without G
 * Thermal neural network (heat source + flame lamp): **mAP@0.5 0.987** on two flights not used for training.
 * RGB flame network: mAP@0.5 0.995. All networks on the NPU (13.4 ms and 40 ms per frame).
 * Trees (artificial trees in the field) are mapped as an additional object. The drone never flies close to a source: it holds position and photographs it with both cameras.
-* Onboard processing in flight: 13–14 FPS, ≥ 10 FPS in 98–100 % of airborne seconds.
-* 22 flight-safety tests and 8 venue-simulation scenarios pass.
+* Onboard processing in flight: 12.4–13.9 FPS mean, ≥ 10 FPS in 93–100 % of airborne seconds (four completed flights on 10 Nov).
+* All 16 flight-safety tests and 6 of 8 venue-simulation scenarios pass. The other two mount the main camera upside down on purpose.
 
 Details: [docs/12_Test_Evidence.md](docs/12_Test_Evidence.md), raw logs in [`../Others/evidence/`](../Others/evidence/).
 
